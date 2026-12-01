@@ -28,7 +28,9 @@ import json
 import sys
 from pathlib import Path
 
-LB = {lb!r}
+import os
+# loopbench lives at <repo>/loopbench (this file: <repo>/agentbench/tasks_lb/<task>/check/host_check.py)
+LB = os.environ.get("LOOPBENCH_DIR", str(Path(__file__).resolve().parents[4] / "loopbench"))
 TASK = {task!r}
 sys.path.insert(0, LB + "/lib")
 import lbcommon  # noqa: E402
@@ -62,7 +64,7 @@ def main():
         (d / "repo" / ".keep").write_text("")
         (d / "check").mkdir()
         (d / "prompt.md").write_text((t / "prompt.md").read_text() + NOTE)
-        (d / "check" / "host_check.py").write_text(HOST_CHECK.format(lb=a.lb, task=t.name))
+        (d / "check" / "host_check.py").write_text(HOST_CHECK.format(task=t.name))
         (d / "meta.json").write_text(json.dumps({"category": info.get("category", t.name.split("-")[0]),
                                                  "lb_task": t.name, "difficulty": info.get("difficulty")}))
         n += 1
