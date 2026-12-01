@@ -39,18 +39,29 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    # one rebuild at a time; each builds from the newest main, not the commit that triggered it
+    concurrency:
+      group: results-rebuild
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install openpyxl==3.1.5
-      - run: python results/build.py
-      - name: Commit rebuilt tables
+      - name: Rebuild and commit tables (retries if main moves meanwhile)
         run: |
-          git add results/RESULTS.md results/RESULTS.xlsx
-          if git diff --cached --quiet; then echo "tables unchanged"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "results: rebuild tables"
-          git push
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python results/build.py
+            git add results/RESULTS.md results/RESULTS.xlsx
+            if git diff --cached --quiet; then echo "tables unchanged"; exit 0; fi
+            git commit -q -m "results: rebuild tables"
+            if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
+            echo "main moved; retrying ($attempt)"; sleep 5
+          done
+          exit 1
