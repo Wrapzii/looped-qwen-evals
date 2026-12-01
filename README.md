@@ -15,19 +15,52 @@ answer less (55/55 pass). The 6 standalone agent tasks are in [`agentbench/tasks
 
 **Results and analysis: [FINDINGS.md](FINDINGS.md).**
 
-**Published results: [`results/`](results).** Every configuration's per-task scores, tokens and finish reasons are
-there, so you can run your model and compare directly:
-- `results/loopbench/<config>/`: `results.jsonl` plus each final answer in `answers/`. There are 13
-  configurations: Swift T1/T2/T3, the LoopCD sweep, layer repetition, stock Qwen, and T1 at 128k.
-- `results/agentbench/<config>/results.jsonl`: per-session score, tool calls, time, tokens and repeated calls.
-  Session transcripts are not published.
-- `results/index.json`: a one-line summary per configuration.
+**Published results: [`results/RESULTS.md`](results/RESULTS.md) and
+[`results/RESULTS.xlsx`](results/RESULTS.xlsx).** Both files are generated from the per-configuration folders
+and rebuilt automatically whenever results are added. The spreadsheet has:
+- one summary sheet per benchmark
+- a per-task sheet (tasks × configurations, colour-coded 0 to 1)
+- a per-session sheet for the agent benchmarks
+
+To compare a run locally without submitting it:
 
 ```bash
-python3 results/leaderboard.py                                   # all published configurations
-python3 results/leaderboard.py --lb runs/my-model --per-task     # your loopbench run beside them, per task
+python3 results/leaderboard.py --lb runs/my-model --per-task     # your loopbench run beside the published ones
 python3 results/leaderboard.py --ab runs/ab-my-model             # your agentbench run
 ```
+
+## Submitting results
+
+1. Run a benchmark (see [Running](#running)). The runner writes `results.jsonl` in your run directory.
+2. Add a folder `results/<benchmark>/<config-name>/`, where `<benchmark>` is `loopbench`, `agentbench` or
+   `combined` (the 55 agent tests in `agentbench/tasks_lb`). Put two files in it:
+   - `results.jsonl`, copied unchanged from your run
+   - `meta.json`, for example:
+     ```json
+     {
+      "name": "my-model-T1",
+      "model": "Org/Model-27B",
+      "quantization": "bf16",
+      "loop": "none",
+      "description": "one line: what this configuration is",
+      "settings": {"max_tokens": 32768, "concurrency": 6, "temperature": 0.0},
+      "engine": "vLLM 0.x",
+      "hardware": "1x H100",
+      "date": "2026-12-01",
+      "submitted_by": "your GitHub handle"
+     }
+     ```
+     `name` must equal the folder name. `model`, `description`, `settings`, `date` and `submitted_by` are required.
+   - Optional, for `loopbench`: an `answers/` folder with each task's final answer as `<task>.md`, so the scores can
+     be re-graded.
+3. Run `python3 results/build.py --check` (it needs `pip install openpyxl` only for building, not for checking).
+   Then open a pull request.
+
+The pull-request check validates every folder: required fields, known task names, and scores between 0 and 1. It
+attaches a preview of the rebuilt spreadsheet. After merging, the tables on main are rebuilt and committed
+automatically. Don't edit `RESULTS.md` or `RESULTS.xlsx` by hand.
+
+Scores are self-reported. Submissions that include `answers/` can be re-graded with loopbench's graders.
 
 The looped adapter is Looped-Qwen3.8-27B (v3.1) by Jason Titus. Here it is applied to Swift-1.5 (Qwen3.8-27B) and
 served by a custom inference engine. This repository contains only the evaluation side: tasks, graders, harnesses

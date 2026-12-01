@@ -1,0 +1,56 @@
+name: results
+
+# Pull requests: validate every result folder and attach the rebuilt spreadsheet as an artifact.
+# Merged to main: rebuild results/RESULTS.xlsx and results/RESULTS.md and commit them.
+on:
+  pull_request:
+    paths: ["results/**"]
+  push:
+    branches: [main]
+    paths: ["results/**", "!results/RESULTS.md", "!results/RESULTS.xlsx"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Validate result folders
+        run: python results/build.py --check
+      - name: Build tables (preview)
+        run: python results/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-preview
+          path: |
+            results/RESULTS.xlsx
+            results/RESULTS.md
+
+  rebuild:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - run: python results/build.py
+      - name: Commit rebuilt tables
+        run: |
+          git add results/RESULTS.md results/RESULTS.xlsx
+          if git diff --cached --quiet; then echo "tables unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "results: rebuild tables"
+          git push

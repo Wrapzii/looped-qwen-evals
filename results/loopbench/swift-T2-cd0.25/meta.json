@@ -1,0 +1,16 @@
+{
+ "name": "swift-T2-cd0.25",
+ "model": "Swift-1.5 (Qwen3.8-27B)",
+ "quantization": "GPTQ int4",
+ "loop": "T=2",
+ "description": "Swift, loop T=2, LoopCD 0.25, 32k",
+ "settings": {
+  "max_tokens": 32768,
+  "concurrency": 6,
+  "temperature": 0.0
+ },
+ "engine": "Xenithium (custom), DSpine speculative decoding",
+ "hardware": "2x Intel Arc Pro B60",
+ "date": "2026-11-30",
+ "submitted_by": "looped-qwen-evals maintainers"
+}
