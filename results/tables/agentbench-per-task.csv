@@ -1,0 +1,7 @@
+Task,Category,swift-T1,swift-T2,swift-T1-reruns,swift-T2-cd0.15,swift-T2-reruns
+biglog,long-context-analysis,1,1,,1,
+confy,spec-implementation,1,1,,1,
+multibug,debug,1,1,,1,
+rebin,reverse,1,1,1,1,0.7834
+redec,reverse,1,1,0.9846,0.6394,1
+wronglead,debug-misleading,1,1,,1,

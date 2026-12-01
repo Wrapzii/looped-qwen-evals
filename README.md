@@ -16,8 +16,12 @@ answer less (55/55 pass). The 6 standalone agent tasks are in [`agentbench/tasks
 **Results and analysis: [FINDINGS.md](FINDINGS.md).**
 
 **Published results: [`results/RESULTS.md`](results/RESULTS.md) and
-[`results/RESULTS.xlsx`](results/RESULTS.xlsx).** Both files are generated from the per-configuration folders
-and rebuilt automatically whenever results are added. The spreadsheet has:
+[`results/RESULTS.xlsx`](results/RESULTS.xlsx).** These files are generated from the per-configuration folders
+and rebuilt automatically whenever results are added:
+- To view on GitHub, use `RESULTS.md` or the CSV tables in [`results/tables/`](results/tables). GitHub shows them as
+  searchable tables.
+- GitHub can't preview `.xlsx` files, so download the spreadsheet and open it in Excel, LibreOffice or Google
+  Sheets. It has:
 - one summary sheet per benchmark
 - a per-task sheet (tasks × configurations, colour-coded 0 to 1)
 - a per-session sheet for the agent benchmarks

@@ -7,7 +7,7 @@ on:
     paths: ["results/**"]
   push:
     branches: [main]
-    paths: ["results/**", "!results/RESULTS.md", "!results/RESULTS.xlsx"]
+    paths: ["results/**", "!results/RESULTS.md", "!results/RESULTS.xlsx", "!results/tables/**"]
   workflow_dispatch:
 
 permissions:
@@ -33,6 +33,7 @@ jobs:
           path: |
             results/RESULTS.xlsx
             results/RESULTS.md
+            results/tables/
 
   rebuild:
     if: github.event_name != 'pull_request'
@@ -58,7 +59,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             python results/build.py
-            git add results/RESULTS.md results/RESULTS.xlsx
+            git add -A results/RESULTS.md results/RESULTS.xlsx results/tables
             if git diff --cached --quiet; then echo "tables unchanged"; exit 0; fi
             git commit -q -m "results: rebuild tables"
             if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi

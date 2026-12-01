@@ -1,0 +1,14 @@
+Config,Model,Loop,Tasks,Score,Code,Reasoning,Reverse,W2S,Mean tokens,Cut at cap,Description,Submitted by,Date
+swift-T2-cd0.15,Swift-1.5 (Qwen3.8-27B),T=2,55,0.7656,0.7993,0.9167,0.5278,1,6693,4,"Swift, loop T=2, LoopCD 0.15, 32k",looped-qwen-evals maintainers,2026-11-30
+swift-T2-cd0.10,Swift-1.5 (Qwen3.8-27B),T=2,55,0.7598,0.8416,0.7833,0.626,0.85,6810,3,"Swift, loop T=2, LoopCD 0.10, 32k",looped-qwen-evals maintainers,2026-11-30
+swift-T2-cd0.05,Swift-1.5 (Qwen3.8-27B),T=2,55,0.7424,0.8484,0.8841,0.4994,0.7614,6545,1,"Swift, loop T=2, LoopCD 0.05, 32k",looped-qwen-evals maintainers,2026-11-30
+swift-T3,Swift-1.5 (Qwen3.8-27B),T=3,55,0.7346,0.8323,0.9516,0.4684,0.6364,6715,1,"Swift, loop T=3, no LoopCD, 32k",looped-qwen-evals maintainers,2026-11-30
+swift-T3-cd0.15,Swift-1.5 (Qwen3.8-27B),T=3,55,0.7323,0.8112,0.7421,0.6103,0.8341,7477,3,"Swift, loop T=3, LoopCD 0.15, 32k",looped-qwen-evals maintainers,2026-11-30
+swift-T1,Swift-1.5 (Qwen3.8-27B),none,55,0.7192,0.7454,0.7833,0.5817,0.9,1.707e+04,13,"Swift, no loop. 12k run merged with 32k reruns of cut tasks",looped-qwen-evals maintainers,2026-11-30
+swift-T2-cd0.25,Swift-1.5 (Qwen3.8-27B),T=2,55,0.7174,0.7701,0.7994,0.5522,0.8432,7475,4,"Swift, loop T=2, LoopCD 0.25, 32k",looped-qwen-evals maintainers,2026-11-30
+swift-T2,Swift-1.5 (Qwen3.8-27B),T=2,55,0.7156,0.861,0.804,0.5069,0.6364,7658,5,"Swift, loop T=2. 12k run merged with 32k reruns of cut tasks",looped-qwen-evals maintainers,2026-11-30
+swift-T2-rys16-19,Swift-1.5 (Qwen3.8-27B),T=2,55,0.6973,0.8687,0.7778,0.49,0.5438,7692,2,"Swift, loop T=2, layers 16-19 repeated (untrained), 32k",looped-qwen-evals maintainers,2026-11-30
+swift-T2-cd0.15-rys16-19,Swift-1.5 (Qwen3.8-27B),T=2,55,0.676,0.8934,0.8121,0.3646,0.5438,8116,4,"Swift, loop T=2, LoopCD 0.15, layers 16-19 repeated, 32k",looped-qwen-evals maintainers,2026-11-30
+qwen-T1,Qwen3.8-27B,none,55,0.6455,0.4167,0.8,0.7059,0.8,2.095e+04,20,"Stock Qwen3.8-27B, no loop, 32k",looped-qwen-evals maintainers,2026-11-30
+qwen-T2,Qwen3.8-27B,T=2,51,0.7571,0.8518,0.8053,0.6208,0.7091,8280,5,"Stock Qwen3.8-27B, loop T=2, 32k (stopped at 51 tasks)",looped-qwen-evals maintainers,2026-11-30
+swift-T1-128k-hard9,Swift-1.5 (Qwen3.8-27B),none,9,0.6542,0.7292,1,0.425,,7.798e+04,3,"Swift, no loop, 131k cap, the 9 hard tasks only",looped-qwen-evals maintainers,2026-11-30
