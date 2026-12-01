@@ -27,5 +27,6 @@ The same tables, plus per-task and per-session sheets, are in [RESULTS.xlsx](RES
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | swift-T1 | Swift-1.5 (Qwen3.8-27B) | none | 6 | 6 | 1.000 | 6 | 11.2 | 3.5 | 6.2 | 0 | 58,998 | Swift, no loop; 6 tasks x1 | looped-qwen-evals maintainers | 2026-11-30 |
 | swift-T2 | Swift-1.5 (Qwen3.8-27B) | T=2 | 6 | 6 | 1.000 | 6 | 26.7 | 11.3 | 37.0 | 3 | 218,567 | Swift, loop T=2; 6 tasks x1 | looped-qwen-evals maintainers | 2026-11-30 |
+| swift-T1-reruns | Swift-1.5 (Qwen3.8-27B) | none | 6 | 2 | 0.992 | 5 | 15.3 | 8.0 | 10.8 | 3 | 148,100 | Swift, no loop; rebin/redec x3 reruns | looped-qwen-evals maintainers | 2026-12-01 |
 | swift-T2-cd0.15 | Swift-1.5 (Qwen3.8-27B) | T=2 | 6 | 6 | 0.940 | 5 | 27.3 | 12.5 | 53.1 | 10 | 304,857 | Swift, loop T=2, LoopCD 0.15; 6 tasks x1 | looped-qwen-evals maintainers | 2026-11-30 |
-| swift-T2-reruns | Swift-1.5 (Qwen3.8-27B) | T=2 | 6 | 2 | 0.892 | 5 | 40.2 | 24.8 | 50.5 | 22 | 325,953 | Swift, loop T=2; rebin/redec x3 reruns | looped-qwen-evals maintainers | 2026-11-30 |
+| swift-T2-reruns | Swift-1.5 (Qwen3.8-27B) | T=2 | 6 | 2 | 0.892 | 5 | 40.2 | 24.8 | 50.5 | 22 | 325,953 | Swift, loop T=2; rebin/redec x3 reruns | looped-qwen-evals maintainers | 2026-12-01 |
