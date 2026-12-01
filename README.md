@@ -15,6 +15,20 @@ answer less (55/55 pass). The 6 standalone agent tasks are in [`agentbench/tasks
 
 **Results and analysis: [FINDINGS.md](FINDINGS.md).**
 
+**Published results: [`results/`](results).** Every configuration's per-task scores, tokens and finish reasons are
+there, so you can run your model and compare directly:
+- `results/loopbench/<config>/`: `results.jsonl` plus each final answer in `answers/`. There are 13
+  configurations: Swift T1/T2/T3, the LoopCD sweep, layer repetition, stock Qwen, and T1 at 128k.
+- `results/agentbench/<config>/results.jsonl`: per-session score, tool calls, time, tokens and repeated calls.
+  Session transcripts are not published.
+- `results/index.json`: a one-line summary per configuration.
+
+```bash
+python3 results/leaderboard.py                                   # all published configurations
+python3 results/leaderboard.py --lb runs/my-model --per-task     # your loopbench run beside them, per task
+python3 results/leaderboard.py --ab runs/ab-my-model             # your agentbench run
+```
+
 The looped adapter is Looped-Qwen3.8-27B (v3.1) by Jason Titus. Here it is applied to Swift-1.5 (Qwen3.8-27B) and
 served by a custom inference engine. This repository contains only the evaluation side: tasks, graders, harnesses
 and analysis. It contains no model weights and no engine code.
