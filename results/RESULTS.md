@@ -19,7 +19,7 @@ Per-task and per-session tables, viewable right here on GitHub: [tables/](tables
 | swift-T2-cd0.15-rys16-19 | Swift-1.5 (Qwen3.8-27B) | T=2 | 55 | 0.676 | 0.893 | 0.812 | 0.365 | 0.544 | 8,116 | 4 | Swift, loop T=2, LoopCD 0.15, layers 16-19 repeated, 32k | looped-qwen-evals maintainers | 2026-11-30 |
 | qwen-T1 | Qwen3.8-27B | none | 55 | 0.645 | 0.417 | 0.800 | 0.706 | 0.800 | 20,947 | 20 | Stock Qwen3.8-27B, no loop, 32k | looped-qwen-evals maintainers | 2026-11-30 |
 | qwen-T2 | Qwen3.8-27B | T=2 | 51 | 0.757 | 0.852 | 0.805 | 0.621 | 0.709 | 8,280 | 5 | Stock Qwen3.8-27B, loop T=2, 32k (stopped at 51 tasks) | looped-qwen-evals maintainers | 2026-11-30 |
-| swift-T1-128k-hard9 | Swift-1.5 (Qwen3.8-27B) | none | 9 | 0.654 | 0.729 | 1.000 | 0.425 | – | 77,978 | 3 | Swift, no loop, 131k cap, the 9 hard tasks only | looped-qwen-evals maintainers | 2026-11-30 |
+| swift-T1-128k-hard9 | Swift-1.5 (Qwen3.8-27B) | none | 9 | 0.654 | 0.729 | 1.000 | 0.425 | â€“ | 77,978 | 3 | Swift, no loop, 131k cap, the 9 hard tasks only | looped-qwen-evals maintainers | 2026-11-30 |
 
 ## agentbench
 
