@@ -224,12 +224,15 @@ What happened:
 
 | Task | Original run | Reruns |
 |---|---|---|
-| rebin | 92 calls, 37 min | 11 calls / 8.9 min; 14 calls / 12.9 min |
+| rebin | 92 calls, 37 min | 11 calls / 8.9 min; 14 calls / 12.9 min; **119 calls / 50 min, score 0.35** |
 | redec | 27 calls, 17.8 min | 14 calls / 13.1 min; 17 calls / 19.4 min; **66 calls / 44 min (9 repeated calls)** |
 
-One `rebin` rerun is still running. So far, 2 of T2's 6 reverse-engineering sessions went long (66–92 calls,
-37–44 min); the rest took 11–27 calls. T1 is being rerun the same way for a fair comparison; its one run per task
-took 9–12 calls.
+Across T2's 8 reverse-engineering sessions:
+- **3 went long:** 66–119 calls, 37–50 minutes. One of them failed with a score of 0.35.
+- **The other 5** took 11–27 calls each, and the median session took about 13 minutes.
+- **The reruns alone** average 0.89, against 1.00 for the first run.
+
+T1 is being rerun the same way for a fair comparison; its one run per task took 9–12 calls.
 
 Recorded timing shows that almost all session time is the model generating (500–1,100 s per session); tool
 execution takes about 30 s. Long sessions are about how much the model thinks, not about tool execution.
