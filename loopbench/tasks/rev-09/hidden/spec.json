@@ -1,0 +1,43 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "bug_addr",
+   "expected": [
+    46,
+    48
+   ],
+   "how": "hex"
+  },
+  {
+   "key": "max_key_len",
+   "expected": 9,
+   "how": "int"
+  },
+  {
+   "key": "bytes_written",
+   "expected": 10,
+   "how": "int"
+  },
+  {
+   "key": "ret_abc",
+   "expected": 4,
+   "how": "int"
+  },
+  {
+   "key": "ret_noeq",
+   "expected": -2,
+   "how": "int"
+  },
+  {
+   "key": "ret_empty",
+   "expected": 1,
+   "how": "int"
+  },
+  {
+   "key": "fix",
+   "expected": "B",
+   "how": "str"
+  }
+ ]
+}

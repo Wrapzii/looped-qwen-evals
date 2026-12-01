@@ -1,0 +1,9 @@
+{
+ "type": "code",
+ "module": "w2s",
+ "original": "original.py",
+ "tests": "test_hidden.py",
+ "n_tests": 11,
+ "per_test": 20,
+ "total_timeout": 120
+}

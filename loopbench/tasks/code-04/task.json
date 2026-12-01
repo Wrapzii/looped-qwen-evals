@@ -1,0 +1,6 @@
+{
+ "id": "code-04",
+ "category": "code",
+ "title": "refactor global-state inventory into a class (keep wrappers)",
+ "difficulty": "medium"
+}

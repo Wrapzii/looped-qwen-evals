@@ -1,0 +1,6 @@
+{
+ "id": "code-03",
+ "category": "code",
+ "title": "expression evaluator: add **, %, comparisons, error positions",
+ "difficulty": "hard"
+}

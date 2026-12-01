@@ -1,0 +1,10 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "password",
+   "expected": "m1rr0r_m4z3",
+   "how": "chars"
+  }
+ ]
+}

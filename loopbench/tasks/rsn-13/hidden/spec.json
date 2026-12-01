@@ -1,0 +1,30 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "rooms",
+   "expected": 5,
+   "how": "int"
+  },
+  {
+   "key": "max_disjoint",
+   "expected": 5,
+   "how": "int"
+  },
+  {
+   "key": "union_len",
+   "expected": 84,
+   "how": "int"
+  },
+  {
+   "key": "cov3_len",
+   "expected": 49,
+   "how": "int"
+  },
+  {
+   "key": "longest_gap",
+   "expected": 0,
+   "how": "int"
+  }
+ ]
+}

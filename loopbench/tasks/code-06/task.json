@@ -1,0 +1,6 @@
+{
+ "id": "code-06",
+ "category": "code",
+ "title": "make three array functions fast (n=200k under time limit)",
+ "difficulty": "medium"
+}

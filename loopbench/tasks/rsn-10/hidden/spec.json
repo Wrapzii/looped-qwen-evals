@@ -1,0 +1,20 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "p_win_from2",
+   "expected": "4/21",
+   "how": "frac"
+  },
+  {
+   "key": "expected_steps_from2",
+   "expected": "95/14",
+   "how": "frac"
+  },
+  {
+   "key": "p_win_from5",
+   "expected": "16/21",
+   "how": "frac"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "id": "w2s-05",
+ "category": "w2s",
+ "title": "build camera from yaw/pitch/roll + FOV axis, then project",
+ "difficulty": "hard"
+}

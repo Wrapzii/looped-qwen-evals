@@ -1,0 +1,6 @@
+{
+ "id": "rev-17",
+ "category": "reverse",
+ "title": "reconstruct function from CPython bytecode",
+ "difficulty": "medium"
+}

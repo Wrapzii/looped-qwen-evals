@@ -1,0 +1,10 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "input",
+   "expected": "x0r_vm!",
+   "how": "chars"
+  }
+ ]
+}

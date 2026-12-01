@@ -1,0 +1,62 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "q1_list",
+   "expected": [
+    1,
+    2,
+    3,
+    5,
+    4,
+    8
+   ],
+   "how": "intlist"
+  },
+  {
+   "key": "q1_swaps",
+   "expected": 6,
+   "how": "int"
+  },
+  {
+   "key": "q2_list",
+   "expected": [
+    0,
+    1,
+    3,
+    2,
+    3,
+    6,
+    7
+   ],
+   "how": "intlist"
+  },
+  {
+   "key": "q2_swaps",
+   "expected": 9,
+   "how": "int"
+  },
+  {
+   "key": "q3_roots",
+   "expected": 5,
+   "how": "int"
+  },
+  {
+   "key": "q3_find_last",
+   "expected": 11,
+   "how": "int"
+  },
+  {
+   "key": "q3_parent_prefix",
+   "expected": [
+    4,
+    1,
+    10,
+    1,
+    10,
+    5
+   ],
+   "how": "intlist"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+<think>Working... {"decoy": 1}</think>
+Here is the file:
+
+```python
+"""Full text justification."""
+
+__all__ = ["justify"]
+
+
+def justify(text, width):
+    if width < 1:
+        raise ValueError("width must be >= 1")
+    words = text.split()
+    lines, cur = [], []
+    for w in words:
+        if cur and len(" ".join(cur + [w])) > width:
+            lines.append(cur)
+            cur = []
+        cur.append(w)
+    if cur:
+        lines.append(cur)
+    out = []
+    for i, ws in enumerate(lines):
+        if len(ws) == 1 and len(ws[0]) >= width:
+            out.append(ws[0])
+            continue
+        if i == len(lines) - 1 or len(ws) == 1:
+            out.append(" ".join(ws).ljust(width))
+            continue
+        gaps = len(ws) - 1
+        spaces = width - sum(len(w) for w in ws)
+        each, extra = divmod(spaces, gaps)
+        line = ""
+        for j, w in enumerate(ws[:-1]):
+            line += w + " " * (each + (1 if j < extra else 0))
+        out.append(line + ws[-1])
+    return out
+```

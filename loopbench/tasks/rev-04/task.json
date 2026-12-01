@@ -1,0 +1,6 @@
+{
+ "id": "rev-04",
+ "category": "reverse",
+ "title": "invert a 16-bit xorshift-multiply hash",
+ "difficulty": "hard"
+}

@@ -1,0 +1,6 @@
+{
+ "id": "rev-03",
+ "category": "reverse",
+ "title": "decode rot13/reverse/base64/xor pipeline",
+ "difficulty": "hard"
+}

@@ -1,0 +1,45 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "B",
+   "expected": 1,
+   "how": "int"
+  },
+  {
+   "key": "E",
+   "expected": 8,
+   "how": "int"
+  },
+  {
+   "key": "F",
+   "expected": 2,
+   "how": "int"
+  },
+  {
+   "key": "L",
+   "expected": 4,
+   "how": "int"
+  },
+  {
+   "key": "O",
+   "expected": 6,
+   "how": "int"
+  },
+  {
+   "key": "P",
+   "expected": 9,
+   "how": "int"
+  },
+  {
+   "key": "R",
+   "expected": 7,
+   "how": "int"
+  },
+  {
+   "key": "U",
+   "expected": 0,
+   "how": "int"
+  }
+ ]
+}

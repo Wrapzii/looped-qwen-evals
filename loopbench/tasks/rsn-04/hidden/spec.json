@@ -1,0 +1,25 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "a",
+   "expected": "25/108",
+   "how": "frac"
+  },
+  {
+   "key": "b",
+   "expected": "3/16",
+   "how": "frac"
+  },
+  {
+   "key": "c",
+   "expected": "143/980",
+   "how": "frac"
+  },
+  {
+   "key": "d",
+   "expected": "33495175/10077696",
+   "how": "frac"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "edit",
+   "expected": 5,
+   "how": "int"
+  },
+  {
+   "key": "lcs",
+   "expected": 3,
+   "how": "int"
+  },
+  {
+   "key": "lis",
+   "expected": 5,
+   "how": "int"
+  },
+  {
+   "key": "n_lis",
+   "expected": 5,
+   "how": "int"
+  },
+  {
+   "key": "min_coins",
+   "expected": 6,
+   "how": "int"
+  },
+  {
+   "key": "greedy_coins",
+   "expected": 7,
+   "how": "int"
+  },
+  {
+   "key": "ways",
+   "expected": 39,
+   "how": "int"
+  }
+ ]
+}

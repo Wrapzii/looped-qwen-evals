@@ -1,0 +1,80 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "tag_off",
+   "expected": 0,
+   "how": "int"
+  },
+  {
+   "key": "tag_size",
+   "expected": 1,
+   "how": "int"
+  },
+  {
+   "key": "w_off",
+   "expected": 8,
+   "how": "int"
+  },
+  {
+   "key": "w_size",
+   "expected": 8,
+   "how": "int"
+  },
+  {
+   "key": "id_off",
+   "expected": 16,
+   "how": "int"
+  },
+  {
+   "key": "id_size",
+   "expected": 2,
+   "how": "int"
+  },
+  {
+   "key": "count_off",
+   "expected": 20,
+   "how": "int"
+  },
+  {
+   "key": "count_size",
+   "expected": 4,
+   "how": "int"
+  },
+  {
+   "key": "name_off",
+   "expected": 24,
+   "how": "int"
+  },
+  {
+   "key": "name_size",
+   "expected": 5,
+   "how": "int"
+  },
+  {
+   "key": "total_off",
+   "expected": 32,
+   "how": "int"
+  },
+  {
+   "key": "total_size",
+   "expected": 8,
+   "how": "int"
+  },
+  {
+   "key": "flags_off",
+   "expected": 40,
+   "how": "int"
+  },
+  {
+   "key": "flags_size",
+   "expected": 1,
+   "how": "int"
+  },
+  {
+   "key": "sizeof",
+   "expected": 48,
+   "how": "int"
+  }
+ ]
+}

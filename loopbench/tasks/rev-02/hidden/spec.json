@@ -1,0 +1,10 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "key",
+   "expected": "qu1ck_F0x!",
+   "how": "chars"
+  }
+ ]
+}

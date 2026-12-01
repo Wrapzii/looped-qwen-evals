@@ -1,0 +1,6 @@
+{
+ "id": "code-08",
+ "category": "code",
+ "title": "CSV-lite: quoting, escaped quotes, empty fields, header dedupe",
+ "difficulty": "medium"
+}

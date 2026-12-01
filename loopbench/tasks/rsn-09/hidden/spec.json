@@ -1,0 +1,33 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "a",
+   "expected": 1135,
+   "how": "int"
+  },
+  {
+   "key": "b",
+   "expected": 1998.5401454911487,
+   "how": "num",
+   "tol": 5.003652302187036e-06
+  },
+  {
+   "key": "c",
+   "expected": 70,
+   "how": "int"
+  },
+  {
+   "key": "d",
+   "expected": 0.891231809817949,
+   "how": "num",
+   "tol": 0.002
+  },
+  {
+   "key": "e",
+   "expected": 607926,
+   "how": "num",
+   "tol": 0.0005
+  }
+ ]
+}

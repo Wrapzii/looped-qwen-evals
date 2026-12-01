@@ -1,0 +1,6 @@
+{
+ "id": "w2s-03",
+ "category": "w2s",
+ "title": "fix a buggy world-to-screen module (6 classic bugs)",
+ "difficulty": "medium"
+}

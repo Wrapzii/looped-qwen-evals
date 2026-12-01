@@ -1,0 +1,6 @@
+{
+ "id": "code-14",
+ "category": "code",
+ "title": "port callback event parser to a lazy generator API",
+ "difficulty": "medium"
+}

@@ -1,0 +1,6 @@
+{
+ "id": "rev-10",
+ "category": "reverse",
+ "title": "recover struct layout from accessor asm",
+ "difficulty": "medium"
+}

@@ -1,0 +1,20 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "p1",
+   "expected": "relay7",
+   "how": "chars"
+  },
+  {
+   "key": "p2",
+   "expected": "cobalt-42",
+   "how": "chars"
+  },
+  {
+   "key": "p3",
+   "expected": "north/gate",
+   "how": "chars"
+  }
+ ]
+}

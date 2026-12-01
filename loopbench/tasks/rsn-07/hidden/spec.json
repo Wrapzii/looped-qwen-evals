@@ -1,0 +1,46 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "dist_AJ",
+   "expected": 8,
+   "how": "int"
+  },
+  {
+   "key": "farthest",
+   "expected": "J",
+   "how": "str"
+  },
+  {
+   "key": "farthest_dist",
+   "expected": 8,
+   "how": "int"
+  },
+  {
+   "key": "within8",
+   "expected": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "how": "set"
+  },
+  {
+   "key": "multi_shortest",
+   "expected": [],
+   "how": "set"
+  },
+  {
+   "key": "mst_weight",
+   "expected": 20,
+   "how": "int"
+  }
+ ]
+}

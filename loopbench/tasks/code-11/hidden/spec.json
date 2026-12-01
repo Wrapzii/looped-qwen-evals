@@ -1,0 +1,9 @@
+{
+ "type": "code",
+ "module": "semver",
+ "original": "original.py",
+ "tests": "test_hidden.py",
+ "n_tests": 15,
+ "per_test": 20,
+ "total_timeout": 240
+}

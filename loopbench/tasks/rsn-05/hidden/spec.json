@@ -1,0 +1,25 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "a",
+   "expected": 12480,
+   "how": "int"
+  },
+  {
+   "key": "b",
+   "expected": 143,
+   "how": "int"
+  },
+  {
+   "key": "c",
+   "expected": 7921,
+   "how": "int"
+  },
+  {
+   "key": "d",
+   "expected": 229,
+   "how": "int"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "A",
+   "expected": "knave",
+   "how": "str"
+  },
+  {
+   "key": "B",
+   "expected": "knight",
+   "how": "str"
+  },
+  {
+   "key": "C",
+   "expected": "knight",
+   "how": "str"
+  },
+  {
+   "key": "D",
+   "expected": "knight",
+   "how": "str"
+  },
+  {
+   "key": "E",
+   "expected": "knight",
+   "how": "str"
+  },
+  {
+   "key": "F",
+   "expected": "knave",
+   "how": "str"
+  }
+ ]
+}

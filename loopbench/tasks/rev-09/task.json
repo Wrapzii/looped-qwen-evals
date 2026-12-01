@@ -1,0 +1,6 @@
+{
+ "id": "rev-09",
+ "category": "reverse",
+ "title": "off-by-one in key parser from disassembly",
+ "difficulty": "medium"
+}

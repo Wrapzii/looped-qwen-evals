@@ -1,0 +1,6 @@
+{
+ "id": "rev-16",
+ "category": "reverse",
+ "title": "known-plaintext: shift cipher + block reversal",
+ "difficulty": "medium"
+}

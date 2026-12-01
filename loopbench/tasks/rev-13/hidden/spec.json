@@ -1,0 +1,17 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "out",
+   "expected": [
+    166,
+    211,
+    93,
+    119,
+    238,
+    0
+   ],
+   "how": "intlist"
+  }
+ ]
+}

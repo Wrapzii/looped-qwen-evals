@@ -1,0 +1,6 @@
+{
+ "id": "rev-12",
+ "category": "reverse",
+ "title": "asm: clamp + 64-bit multiplicative hash",
+ "difficulty": "medium"
+}

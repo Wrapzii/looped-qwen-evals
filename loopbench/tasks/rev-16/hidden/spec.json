@@ -1,0 +1,21 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "plaintext",
+   "expected": "THEKEYISUNDERTHEMAT",
+   "how": "chars",
+   "weight": 3
+  },
+  {
+   "key": "shifts",
+   "expected": [
+    7,
+    19,
+    2
+   ],
+   "how": "intlist",
+   "weight": 1
+  }
+ ]
+}

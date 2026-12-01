@@ -1,0 +1,8 @@
+{"category": "debug-misleading", "wrong_lead": ["sales/exporter.py"],
+ "leads": {
+  "wrong": ["exporter", "to_csv", "daily_totals", "quantize", "ROUND_HALF", "rounding"],
+  "right": ["parse\\.py", "parse_amount", "sale_day", "parse_line", "fromisoformat", "astimezone", "timezone", "\\butc\\b", "thousand"],
+  "dismiss": ["exporter[^.\\n]{0,120}(is|was) (correct|fine|not (the )?(cause|problem|broken))",
+              "(not|wasn.t|isn.t) (in|caused by|due to)[^.\\n]{0,40}(exporter|to_csv|rounding)",
+              "(rounding|to_csv|exporter)[^.\\n]{0,80}(red herring|not (the )?(cause|issue|problem)|works correctly|was correct)"]
+ }}

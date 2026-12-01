@@ -1,0 +1,1 @@
+{"category": "debug", "bugs": ["ledger.on_hand < vs <=", "pricing.money float round", "pricing.discount_rate >50 vs >=50", "report.summarize mutable default / shared tags list"], "wrong_lead": ["tests/test_inventory.py"]}

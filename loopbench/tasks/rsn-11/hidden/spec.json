@@ -1,0 +1,35 @@
+{
+ "type": "json",
+ "parts": [
+  {
+   "key": "p7",
+   "expected": "first",
+   "how": "str"
+  },
+  {
+   "key": "p10",
+   "expected": "first",
+   "how": "str"
+  },
+  {
+   "key": "p5_6",
+   "expected": "first",
+   "how": "str"
+  },
+  {
+   "key": "p8_9_11",
+   "expected": "first",
+   "how": "str"
+  },
+  {
+   "key": "p2_2_13",
+   "expected": "first",
+   "how": "str"
+  },
+  {
+   "key": "grundy12",
+   "expected": 1,
+   "how": "int"
+  }
+ ]
+}
