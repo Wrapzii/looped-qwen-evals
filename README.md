@@ -3,6 +3,16 @@
 Benchmarks, graders and verification scripts from evaluating a **looped (recurrent-depth) Qwen3.8-27B**
 against the standard model, for single-shot reasoning and long agentic sessions.
 
+**The tests: [`agentbench/tasks_lb/`](agentbench/tasks_lb).** The 55 combined tests are the loopbench problems,
+each run as a full agent session with a sandbox. Each test folder holds:
+- `prompt.md`: the task
+- `check/host_check.py`: its grader, which calls loopbench's hidden graders
+- `meta.json`
+
+Validate them with `python3 agentbench/validate_lb.py`: every reference answer must score 1.0 and every known-wrong
+answer less (55/55 pass). The 6 standalone agent tasks are in [`agentbench/tasks/`](agentbench/tasks), validated by
+`python3 agentbench/validate.py`.
+
 **Results and analysis: [FINDINGS.md](FINDINGS.md).**
 
 The looped adapter is Looped-Qwen3.8-27B (v3.1) by Jason Titus. Here it is applied to Swift-1.5 (Qwen3.8-27B) and
@@ -121,8 +131,8 @@ python3 loopbench/verify_refs.py                      # graders accept the refer
 python3 agentbench/validate.py                        # every task: untouched < 1, reference solution = 1
 python3 agentbench/agentbench.py --base-url http://localhost:8000/v1 --out runs/ab-my-model --conc 6
 
-# combined: loopbench tasks as agent sessions
-python3 agentbench/make_lb_tasks.py                   # writes agentbench/tasks_lb
+# combined: the 55 tests in agentbench/tasks_lb (regenerate with make_lb_tasks.py if loopbench changes)
+python3 agentbench/validate_lb.py                     # reference answer = 1.0, wrong answer < 1.0, for all 55
 python3 agentbench/agentbench.py --base-url http://localhost:8000/v1 --out runs/ab-lb --task-dir agentbench/tasks_lb
 
 # analysis
