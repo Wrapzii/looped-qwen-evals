@@ -1,6 +1,6 @@
 # Looped Qwen on Swift: tests and findings
 
-*Status as of 2026-12-01, 02:15 UTC. Work in progress: several runs are still queued (see the end).*
+*Status as of 2026-12-01, 02:30 UTC. Work in progress: several runs are still queued (see the end).*
 
 ## 1. What was tested
 
@@ -220,19 +220,29 @@ What happened:
   against the accountant's figures, and never touched the exporter. The task is too easy to separate
   configurations.
 
-**T2 reruns** (3 more runs each of `rebin` and `redec`, partial):
+**Reruns:** 3 more runs each of `rebin` and `redec`, for both T1 and T2. That makes 4 sessions per task, so 8
+reverse-engineering sessions per configuration.
 
-| Task | Original run | Reruns |
-|---|---|---|
-| rebin | 92 calls, 37 min | 11 calls / 8.9 min; 14 calls / 12.9 min; **119 calls / 50 min, score 0.35** |
-| redec | 27 calls, 17.8 min | 14 calls / 13.1 min; 17 calls / 19.4 min; **66 calls / 44 min (9 repeated calls)** |
+| Task | Config | Original run | Reruns |
+|---|---|---|---|
+| rebin | T1 | 12 calls, 4.9 min | 10 / 4.1 min; 14 / 6.4 min; 22 / 8.4 min |
+| rebin | T2 | 92 calls, 37 min | 11 / 8.9 min; 14 / 12.9 min; **119 / 50 min, score 0.35** |
+| redec | T1 | 9 calls, 6.2 min | 14 / 9.0 min; 14 / 9.1 min; 18 / 10.8 min (score 0.95) |
+| redec | T2 | 27 calls, 17.8 min | 14 / 13.1 min; 17 / 19.4 min; **66 / 44 min (9 repeated calls)** |
 
-Across T2's 8 reverse-engineering sessions:
-- **3 went long:** 66–119 calls, 37–50 minutes. One of them failed with a score of 0.35.
-- **The other 5** took 11–27 calls each, and the median session took about 13 minutes.
-- **The reruns alone** average 0.89, against 1.00 for the first run.
+| Config (8 sessions) | Mean score | Median time | Worst time | Calls (range) | Sessions over 30 min |
+|---|---|---|---|---|---|
+| **T1** | **0.99** | **7.4 min** | **10.8 min** | 9–22 | **0** |
+| T2 | 0.92 | 18.6 min | 50.4 min | 11–119 | 3 |
 
-T1 is being rerun the same way for a fair comparison; its one run per task took 9–12 calls.
+- **T1 never went off track.** Every session finished within 11 minutes and 22 calls. Its one imperfect score
+  (0.95) was a small miss, not a detour.
+- **T2 goes long in about 3 of 8 sessions:** 66–119 calls and 37–50 minutes. In those sessions it probed the binary
+  as a black box instead of reading the disassembly, and one session ended with a wrong answer (0.35).
+- **Even T2's good sessions are slower:** its best session (8.9 min) is slower than T1's median.
+
+On these agentic reverse-engineering tasks, the loop's token savings from single-shot benchmarks reverse. **T2's
+problem is the long tail of detours**, which is exactly the failure the component tests are meant to isolate.
 
 Recorded timing shows that almost all session time is the model generating (500–1,100 s per session); tool
 execution takes about 30 s. Long sessions are about how much the model thinks, not about tool execution.
@@ -268,8 +278,9 @@ the gap: 67.5 vs 73.2 tok/s per stream at 6 streams.
 4. **Comprehension and arithmetic are separate skills.** Plain T2 / small-ω LoopCD reconstruct functions best;
    everyone is weak at hand arithmetic.
 5. **Agent mode exposes a strategy weakness in the looped configurations.** It shows up on reverse-engineering:
-   black-box probing instead of reading the code, and a confidently wrong model declared correct. One run per
-   configuration so far; the reruns are in progress.
+   black-box probing instead of reading the code, and a confidently wrong model declared correct. Over 8 sessions
+   each, T1 had median 7.4 min / worst 10.8 min and never went long. T2 had median 18.6 min / worst 50 min, and 3 of 8
+   sessions turned into 66–119-call detours.
 6. **Extra recurrence depth (T3) helps abstract reasoning (0.95) but not reverse-engineering.**
 
 ## 5. Caveats
@@ -287,7 +298,7 @@ the gap: 67.5 vs 73.2 tok/s per stream at 6 streams.
 
 ## 6. In progress / queued
 
-- **Reruns:** T2 and T1, 3 runs each of `rebin` and `redec`. They measure median vs worst-case time, strategy choice
+- **Reruns (done, see 3.6):** T2 and T1, 3 runs each of `rebin` and `redec`. They measure median vs worst-case time, strategy choice
   (reading the disassembly vs black-box probing) and recovery.
 - **Combined benchmark, 19-task subset** (the hard tasks plus the ones where configurations disagreed), one run
   each. The component configurations isolate which part of the adapter causes the strategy weakness:

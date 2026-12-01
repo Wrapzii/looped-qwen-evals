@@ -1,0 +1,17 @@
+{
+ "name": "swift-T1-reruns",
+ "model": "Swift-1.5 (Qwen3.8-27B)",
+ "quantization": "GPTQ int4",
+ "loop": "none",
+ "description": "Swift, no loop; rebin/redec x3 reruns",
+ "settings": {
+  "max_turns": 150,
+  "run_budget_s": 3600,
+  "agent": "Hermes CLI",
+  "sampling": "server defaults"
+ },
+ "engine": "Xenithium (custom), DSpine speculative decoding",
+ "hardware": "2x Intel Arc Pro B60",
+ "date": "2026-12-01",
+ "submitted_by": "looped-qwen-evals maintainers"
+}
